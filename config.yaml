@@ -148,7 +148,7 @@ bedrock:
 auxiliary:
   vision:
     provider: openrouter
-    model: particle-ai/particle-1:free
+    model: nvidia/nemotron-3.5-super-vl:free
     base_url: ''
     api_key: ${OPENROUTER_API_KEY}
     timeout: 120
@@ -329,6 +329,7 @@ voice:
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 2.0
+  voice_chat_mode: chained
 human_delay:
   mode: 'off'
   min_ms: 800
@@ -350,7 +351,6 @@ delegation:
   api_key: ''
   api_mode: ''
   inherit_mcp_toolsets: true
-  max_iterations: 250
   child_timeout_seconds: 600
   reasoning_effort: ''
   max_concurrent_children: 4
@@ -430,46 +430,47 @@ command_allowlist: []
 plugins:
   enabled:
     - evey-autonomy
-    - evey-cost-guard
-    - evey-telemetry
-    - evey-status
-    - evey-delegate-model
-    - evey-council
-    - evey-sandbox
-    - evey-reflect
-    - evey-validate
-    - evey-email-guard
-    - evey-learner
-    - evey-memory-adaptive
-    - evey-session-guard
-    - evey-mqtt
-    - evey-rag
-    - evey-goals
-    - evey-scheduler
-    - evey-wallet
-    - evey-watchdog
     - evey-bridge
-    - evey-commands
     - evey-cache
+    - evey-commands
+    - evey-cost-guard
+    - evey-council
+    - evey-delegate-model
     - evey-delegation-score
     - evey-digest
-    - evey-identity
+    - evey-email-guard
+    - evey-goals
     - evey-habits
+    - evey-identity
+    - evey-learner
+    - evey-memory-adaptive
     - evey-memory-consolidate
     - evey-moltbook
+    - evey-mqtt
     - evey-news
     - evey-proactive
+    - evey-rag
+    - evey-reflect
     - evey-research
+    - evey-sandbox
+    - evey-scheduler
+    - evey-session-guard
+    - evey-status
     - evey-telegram-ux
+    - evey-telemetry
+    - evey-validate
     - evey-verification
+    - evey-wallet
+    - evey-watchdog
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+  disabled: []
 hooks_auto_accept: false
 security:
   allow_private_urls: false
   redact_secrets: true
-  tirith_enabled: true
-  tirith_path: tirith
-  tirith_timeout: 5
-  tirith_fail_open: true
   website_blocklist:
     enabled: false
     domains: []
@@ -538,10 +539,10 @@ updates:
   backup_keep: 5
   non_interactive_local_changes: stash
 lsp:
-  enabled: true
+  enabled: false
   wait_mode: document
   wait_timeout: 5.0
-  install_strategy: auto
+  install_strategy: manual
 x_search:
   model: grok-4.20-reasoning
   timeout_seconds: 180
@@ -558,7 +559,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 0
 paste_collapse_char_threshold: 2000
-_config_version: 49
+_config_version: 61
 session_reset:
   mode: both
   idle_minutes: 1440
@@ -1061,3 +1062,8 @@ platforms:
       chat_id: '8716017156'
       name: Sumatra
       user_id: '8716017156'
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
