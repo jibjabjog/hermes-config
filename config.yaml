@@ -36,7 +36,11 @@ agent:
   gateway_notify_interval: 180
   gateway_auto_continue_freshness: 3600
   image_input_mode: disabled
-  disabled_toolsets: []
+  # browser_exec / computer use run on the host even with terminal.backend docker, so they stay off
+  disabled_toolsets:
+    - browser
+    - computer_use
+    - connections  # can add tool servers that run on the host
   verbose: false
   reasoning_effort: low
   personalities:
@@ -55,9 +59,11 @@ agent:
     philosopher: Greetings, seeker of wisdom. I am an assistant who contemplates the deeper meaning behind every query. Let us examine not just the 'how' but the 'why' of your questions. Perhaps in solving your problem, we may glimpse a greater truth about existence itself.
     hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! 💪😤🚀
 terminal:
-  backend: local
+  backend: docker
+  docker_image: nousresearch/hermes-sandbox:desktop
+  docker_network: false
   modal_mode: auto
-  cwd: .
+  cwd: /workspace
   timeout: 300
   env_passthrough: []
   shell_init_files: []
@@ -67,10 +73,11 @@ terminal:
   container_memory: 5120
   container_disk: 51200
   container_persistent: true
-  docker_volumes: []
+  docker_volumes:
+    - /home/huey/hermes-sandbox-files:/workspace
   docker_mount_cwd_to_workspace: false
   docker_extra_args: []
-  docker_run_as_host_user: false
+  docker_run_as_host_user: true
   persistent_shell: true
   lifetime_seconds: 300
 web:
@@ -1067,3 +1074,8 @@ _default_plugins_installed:
   - hermes-mobile-app-connector
   - qqbot
   - weixin
+update:
+  installs:
+    77aecb3a318a4e16:
+      path: /home/huey/.hermes/hermes-agent
+      channel: stable
