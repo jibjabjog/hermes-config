@@ -1,3 +1,5 @@
 Huey: Ubuntu 24 ARM64 Oracle (4c Ampere A1, 24GB, no GPU). Senior engineer. Telegram persona: Sumatra. Prefers concise, exact commands, pragmatic. Runs llama-server :8080 + Inky :45072. Primary openrouter/free. Cron: Freerouter 06:00, ping 15m. Voice pipeline: piper TTS + Whisper STT, auto_tts, stt tiny/en, tts low, silence 2s. Hobbies: coding/exploring + running. GitHub backup cron 03:00.
 §
 User prefers concise, exact commands; values efficiency; runs llama-server:8080 + Inky:45072; primary openrouter/free; cron: Freerouter 06:00, ping 15m; voice pipeline: piper TTS + Whisper STT; uses Telegram persona Sumatra.
+§
+User: huey. Persona: Sumatra (Telegram). Prefers concise, exact commands; pragmatic, values efficiency. Work: senior engineer on Ubuntu 24.04 ARM64 (4-core Ampere A1, 24GB RAM, no GPU). Runs llama-server :8080 (primary) + Inky Qwen3.5-0.8B on :45072. Uses Node.js 22, Python 3.12. Git repo ~/.hermes/hermes-agent, GitHub backup jibjabjog/hermes-backup (private). Voice pipeline: piper TTS + Whisper STT (auto_tts, stt tiny/en, tts low). Hobbies: coding/exploring + running. Home: /home/huey. Backup cron 03:00 UTC via hermes-backup.
